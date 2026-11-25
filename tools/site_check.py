@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily check of the live galene.ie: pages up, links 200, HTTPS cert, required/forbidden claims per tools/site_facts.json, placeholder count.
+"""Daily check of the live galene.ie: pages up, links 200, HTTPS cert, required/forbidden claims per tools/site_facts.json, placeholder count, VAT numbers valid on VIES.
 Exit 1 if anything fails (so a scheduler can alert). Usage: python3 tools/site_check.py [--base https://galene.ie]"""
 import json, re, sys, os, ssl, socket, html, datetime, urllib.request, urllib.error
 BASE = sys.argv[sys.argv.index('--base')+1] if '--base' in sys.argv else 'https://galene.ie'
@@ -47,6 +47,16 @@ try:
     days = (exp - datetime.datetime.utcnow()).days
     (fails if days < F['cert_min_days'] else warns if days < 30 else []).append(f'TLS certificate expires in {days} days ({exp:%d %b %Y})')
 except Exception as e: fails.append(f'TLS check failed: {e}')
+# VAT numbers on VIES: 'valid: false' is a FAIL; VIES or the member state being down is only a warning
+for vat in F.get('vat_numbers', []):
+    try:
+        req = urllib.request.Request('https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number', method='POST',
+            data=json.dumps({'countryCode': vat[:2], 'vatNumber': vat[2:]}).encode(), headers={'Content-Type': 'application/json', 'User-Agent': 'site-check'})
+        with urllib.request.urlopen(req, timeout=25) as r: v = json.load(r)
+        if v.get('valid') is True: pass
+        elif v.get('valid') is False and not v.get('errorWrappers') and not v.get('actionSucceed') is False: fails.append(f'VAT number {vat}: NOT valid on VIES')
+        else: warns.append(f'VAT number {vat}: VIES gave no answer ({str(v)[:120]})')
+    except Exception as e: warns.append(f'VAT number {vat}: VIES unreachable ({e})')
 print(f'# galene.ie site check {datetime.date.today():%d %b %Y}')
 print(f'Pages {len(F["pages"])}, links {len(hrefs)}. FAIL {len(fails)}, warnings {len(warns)}.')
 for x in fails: print('FAIL ' + x)

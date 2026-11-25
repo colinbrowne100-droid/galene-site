@@ -140,5 +140,9 @@
   "wird nach Erteilung ergänzt",
   "Photo to follow"
  ],
- "cert_min_days": 14
+ "cert_min_days": 14,
+ "vat_numbers": [
+  "IE4757715FH",
+  "DE466332508"
+ ]
 }
