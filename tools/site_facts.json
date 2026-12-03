@@ -46,6 +46,7 @@
     "3000–6000 K",
     "CRI 81",
     "EPREL 2533014",
+    "DE 80282376",
     "5 kWh/1000 h",
     "Class G"
    ],
@@ -92,9 +93,14 @@
     "819392",
     "789698",
     "IE4757715FH",
-    "§ 5 DDG"
+    "§ 5 DDG",
+    "DE466332508",
+    "DE 80282376",
+    "DE3229116262929"
    ],
-   "must_not": []
+   "must_not": [
+    "wird nach Erteilung ergänzt"
+   ]
   },
   "/privacy/": {
    "must": [

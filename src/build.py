@@ -46,7 +46,7 @@ PRODUCTS = [
   intro="The bar clips to the top edge of the monitor and lights the desk, not the screen. A warm-to-cool range and stepless dimming let you set it for the room; a back light takes the hard edge off a bright screen in a dim corner.",
   facts=[("Model","FDGL01, 42 cm, aluminium and ABS"),("Light","3000–6000 K in four modes, stepless dimming, CRI 81, no visible flicker"),
    ("Power","USB, 5 V DC 1 A, 5 W. Protection class III. No batteries. Power adapter not included"),("Energy label","Class G (EPREL 2533014, 5 kWh/1000 h)"),
-   ("In the box","Light bar with monitor clip, USB cable, leaflet (EN/DE)"),("WEEE","Registered via Stiftung EAR, Germany: WEEE-Reg.-Nr. [TO CONFIRM]"),],
+   ("In the box","Light bar with monitor clip, USB cable, leaflet (EN/DE)"),("WEEE","Registered via Stiftung EAR, Germany: WEEE-Reg.-Nr. DE 80282376"),],
   image=None,  # set to "screen-light-bar" once Limi confirms in writing that Galene may use Founder's render (asked 3 Nov); file is already in assets/img/products
   caption="Manufacturer's render. Photographs of the Galene unit follow in December.", asin=None,
   safety="Indoor, dry use only. LEDs are not replaceable. Do not dispose of with household waste: electrical equipment goes to a collection point (crossed-out wheelie bin).",
@@ -215,6 +215,9 @@ def buy_button(p):
 def build():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT); shutil.copytree(os.path.join(ROOT,"assets"), os.path.join(OUT,"assets"))
+    # browsers and Google ask for these two at the site root whatever the page links say
+    shutil.copyfile(os.path.join(ROOT,"assets","img","favicon.ico"), os.path.join(OUT,"favicon.ico"))
+    shutil.copyfile(os.path.join(ROOT,"assets","img","icon-180.png"), os.path.join(OUT,"apple-touch-icon.png"))
     open(os.path.join(OUT,"CNAME"),"w").write("galene.ie\n")
     open(os.path.join(OUT,".nojekyll"),"w").write("")
     # home
@@ -299,7 +302,7 @@ def build():
 <dt>Legal name</dt><dd>{c["legal"]}</dd><dt>Trading as</dt><dd>Galene (registered business name {c["rbn"]})</dd><dt>Company number</dt><dd>CRO {c["cro"]}, Companies Registration Office, Ireland</dd>
 <dt>Registered office</dt><dd>{c["addr"]}</dd><dt>VAT number</dt><dd>{c["vat"]}</dd><dt>EORI</dt><dd>{c["eori"]}</dd><dt>Director</dt><dd>{c["director"]}</dd>
 <dt>Email</dt><dd><a href="mailto:{c["email"]}">{c["email"]}</a></dd><dt>Telephone</dt><dd>{c["phone"]}</dd></dl></div>
-<div><h2 class="h3" lang="de">Angaben gemäß § 5 DDG</h2><p lang="de">{c["legal"]} (Handelsname Galene)<br>{c["addr"]}<br>Vertreten durch den Director: {c["director"]}<br>E-Mail: {c["email"]} · Telefon: {c["phone"]}<br>Registergericht: Companies Registration Office (CRO), Irland, Nr. {c["cro"]}<br>USt-IdNr. (Irland): {c["vat"]}<br>Deutsche USt-IdNr.: wird nach Erteilung ergänzt<br>WEEE-Reg.-Nr. (Stiftung EAR): wird nach Erteilung ergänzt<br>Verpackungsregister LUCID: wird nach Erteilung ergänzt</p>
+<div><h2 class="h3" lang="de">Angaben gemäß § 5 DDG</h2><p lang="de">{c["legal"]} (Handelsname Galene)<br>{c["addr"]}<br>Vertreten durch den Director: {c["director"]}<br>E-Mail: {c["email"]} · Telefon: {c["phone"]}<br>Registergericht: Companies Registration Office (CRO), Irland, Nr. {c["cro"]}<br>USt-IdNr. (Irland): {c["vat"]}<br>Deutsche USt-IdNr.: DE466332508<br>WEEE-Reg.-Nr. (Stiftung EAR): DE 80282376<br>Verpackungsregister LUCID: DE3229116262929</p>
 <p lang="de" class="small">Plattform der EU-Kommission zur Online-Streitbeilegung: <a href="https://ec.europa.eu/consumers/odr">ec.europa.eu/consumers/odr</a>. Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p></div></div>
 <h2 class="h3" style="margin-top:40px">Roles under EU product law</h2><p style="max-width:48rem">Colgalene Solutions Ltd is the EU responsible person (Regulation (EU) 2019/1020, Article 4) for every Galene product, and the manufacturer of the Galene ear inserts, which are placed on the market under our own name. Declarations of conformity are at <a href="/doc/">galene.ie/doc</a>.</p></div></section>'''
     page("company/index.html","Company information — Galene", body, "Colgalene Solutions Ltd, trading as Galene: registered details, Impressum, EU responsible person.", "Company", ld=ld_tag(org_ld()))
