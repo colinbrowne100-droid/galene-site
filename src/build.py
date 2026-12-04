@@ -40,7 +40,7 @@ PRODUCTS = [
    ("Covers","Removable cotton covers in three colours (navy and two more, to be announced)"),("Textile safety","OEKO-TEX STANDARD 100, certificate 2021OK2653 (manufacturer)"),
    ("Care","Cover: washable. Blanket: see care label"),],
   safety="For adults. Not for children, infants or anyone who cannot remove the blanket themselves. Not flame retardant: keep away from open flames and heaters.",
-  image="weighted-lap-blanket", caption="Manufacturer's photograph of the quilted weighted blanket (navy, shown without cover). Our own photographs follow when stock arrives.",  # Jiuhui listing video still; use OK'd by Gina in writing 4 Dec 2026
+  # image withdrawn 4 Dec: Jiuhui listing photos show ~15-20 cm squares in shiny fabric, not our 5 x 5 cm cotton - misleading
   price=None),
  dict(slug="screen-light-bar", name="Screen light bar", short="FDGL01",
   one="Even light on the desk in front of your monitor, with no glare on the screen and a soft glow behind it. USB powered, 3000–6000 K, no visible flicker.",
