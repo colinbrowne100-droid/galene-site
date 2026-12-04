@@ -163,13 +163,14 @@ def product_ld(p):
       {"@type":"ListItem","position":3,"name":p["name"],"item":url}]}
     return ld_tag(o, crumbs)
 
-def page(path, title, body, desc="", active="", ld=""):
+def page(path, title, body, desc="", active="", ld="", og_img=""):
     depth = path.count("/")
     here = "/" if path=="index.html" else "/"+os.path.dirname(path)+"/"
     nav = "".join(f'<a href="{h}"' + (' aria-current="page"' if h==here else ' aria-current="true"' if n==active else "") + f'>{n}</a>' for n,h in NAV)
     canonical = BASE + here
     canon_tag = f'<link rel="canonical" href="{canonical}">' if path!="404.html" else ""
-    og = f'<meta property="og:type" content="website"><meta property="og:site_name" content="Galene"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{BASE}/assets/img/icon-512.png"><meta name="twitter:card" content="summary">' if path!="404.html" else '<meta name="robots" content="noindex">'
+    og_dim = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if og_img else ""
+    og = f'<meta property="og:type" content="website"><meta property="og:site_name" content="Galene"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{BASE}{og_img or "/assets/img/icon-512.png"}">{og_dim}<meta name="twitter:card" content="{"summary_large_image" if og_img else "summary"}">' if path!="404.html" else '<meta name="robots" content="noindex">'
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">{canon_tag}
 <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/img/favicon-32.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/icon-180.png">
@@ -239,7 +240,7 @@ def build():
         body = hero(p["short"], p["name"], p["one"], buy_button(p))
         body += f'<section><div class="wrap"><div class="split"><div>{product_figure(p)}</div><div><p>{p["intro"]}</p><h2 class="h3">Details</h2><dl class="facts">{facts}</dl></div></div>'
         body += f'<div class="note"><strong>Safety information.</strong> {p["safety"]}</div><p class="small">Declaration of conformity and test documentation: <a href="/doc/">galene.ie/doc</a>. Manufacturer and EU responsible person details: <a href="/company/">company information</a>.</p></div></section>'
-        page(f"products/{p['slug']}/index.html", f"{p['name']} — Galene", body, p["one"], "Products", ld=product_ld(p))
+        page(f"products/{p['slug']}/index.html", f"{p['name']} — Galene", body, p["one"], "Products", ld=product_ld(p), og_img=(f"/assets/img/products/{p['image']}-og.jpg" if p.get("image") else ""))
     # employers
     def mail(subject, lines):
         return "mailto:" + COMPANY["email"] + "?subject=" + urllib.parse.quote(subject) + "&body=" + urllib.parse.quote("\n".join(lines) + "\n")
