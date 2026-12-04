@@ -48,8 +48,8 @@ PRODUCTS = [
   facts=[("Model","FDGL01, 42 cm, aluminium and ABS"),("Light","3000–6000 K in four modes, stepless dimming, CRI 81, no visible flicker"),
    ("Power","USB, 5 V DC 1 A, 5 W. Protection class III. No batteries. Power adapter not included"),("Energy label","Class G (EPREL 2533014, 5 kWh/1000 h)"),
    ("In the box","Light bar with monitor clip, USB cable, leaflet (EN/DE)"),("WEEE","Registered via Stiftung EAR, Germany: WEEE-Reg.-Nr. DE 80282376"),],
-  image="screen-light-bar",  # Galene-branded pre-production photo (Limi 11 Nov); use confirmed in writing 4 Dec 2026 (Alibaba chat)
-  caption="Pre-production Galene unit, photographed by the manufacturer. Our own photographs follow when stock arrives.", asin=None,
+  image="screen-light-bar",  # Limi 11 Nov MOCK-UP (logo + label added digitally on the real unit) - caption must say so; use confirmed in writing 4 Dec 2026
+  caption="The FDGL01 with the Galene logo and rating label added digitally by the manufacturer, to show how production units are marked. Photographs of finished units follow.", asin=None,
   safety="Indoor, dry use only. LEDs are not replaceable. Do not dispose of with household waste: electrical equipment goes to a collection point (crossed-out wheelie bin).",
   price=None),
  dict(slug="visual-timer", name="Visual timer", short="Analogue 60-minute countdown",
