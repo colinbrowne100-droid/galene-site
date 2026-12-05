@@ -57,6 +57,8 @@ PRODUCTS = [
   intro="Time can be hard to feel. Turn the dial, and the remaining time is visible from across the desk. A three-position switch gives a silent countdown or a low or high alarm.",
   facts=[("Form","Square white body with a navy silicone sleeve"),("Dial","0–60 minutes [TO CONFIRM], turn to set"),
    ("Sound","Mute, low, high"),("Power","2 × AAA batteries, not included"),("Status","Planned for early 2027")],
+  image="visual-timer",  # Simon (Fuzhou Greathome) GH202306 white casing, supplier photo; use on website + social confirmed in writing 5 Dec 2026; disc shown is the supplier's standard purple, not Galene's
+  caption="Manufacturer's photograph of the timer model, shown without the sleeve and with the manufacturer's standard disc colour. The Galene version is not yet final.",
   safety="Not a toy. Keep batteries away from children. Dispose of batteries and the timer at a collection point, not in household waste.",
   price=None),
 ]
