@@ -137,6 +137,28 @@
     "noise-cancelling",
     "Buy on Amazon.de"
    ]
+  },
+  "/employers/room-air-cleaner/": {
+   "must": [
+    "It is not on sale yet",
+    "Registering interest is not an order",
+    "Register interest"
+   ],
+   "must_not": [
+    "€",
+    "EUR",
+    "Buy",
+    "Add to cart",
+    "HEPA",
+    "99.9",
+    "CADR",
+    "dB",
+    "CE marked",
+    "virus",
+    "allerg",
+    "asthma",
+    "healthier"
+   ]
   }
  },
  "placeholders": [
