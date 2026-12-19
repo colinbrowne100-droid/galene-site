@@ -111,7 +111,7 @@ section{padding:64px 0}section.alt{background:var(--white)}
 .card h2,.card h3{margin:0 0 .25em}.card .sub{color:var(--stone);font-size:.9rem;margin-bottom:.8em}.card p{flex:1}
 .card a.more{text-decoration:none;font-size:.95rem;display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px}.card a.more:hover{text-decoration:underline}
 .ph{background:var(--seafoam);aspect-ratio:4/3;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--deep);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}.ph-sq{aspect-ratio:1}
-.ph-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:3px;border:1px solid var(--line);display:block;margin-bottom:18px}.pfig{margin:0}.pfig img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:3px;border:1px solid var(--line);display:block}.pfig figcaption{margin-top:8px}
+.ph-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:3px;border:1px solid var(--line);display:block;margin-bottom:18px}.rfig{margin:0}.rfig .ph-img{margin-bottom:10px}.rfig a{font-weight:500}.pfig{margin:0}.pfig img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:3px;border:1px solid var(--line);display:block}.pfig figcaption{margin-top:8px}
 dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 22px;margin:0}dl.facts dt{color:var(--stone);font-weight:400}dl.facts dd{margin:0;overflow-wrap:anywhere}
 .note{background:var(--white);border-left:3px solid var(--sand);padding:16px 20px;margin:24px 0}
 table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}thead th{color:var(--stone);font-weight:400}tbody th{font-weight:500}tbody th a{display:inline-block;padding:4px 0}
@@ -166,7 +166,10 @@ def product_ld(p):
       {"@type":"ListItem","position":3,"name":p["name"],"item":url}]}
     return ld_tag(o, crumbs)
 
+DEFAULT_OG = "/assets/img/products/screen-light-bar-og.jpg"  # 19 Dec 2026: pages without their own photo preview with the light bar production photo (real unit, GALENE on the clip), not the bare icon
+
 def page(path, title, body, desc="", active="", ld="", og_img=""):
+    og_img = "" if og_img == "icon" else (og_img or DEFAULT_OG)  # "icon": a product page with no photo of its own keeps the plain icon, never another product's photo
     depth = path.count("/")
     here = "/" if path=="index.html" else "/"+os.path.dirname(path)+"/"
     nav = "".join(f'<a href="{h}"' + (' aria-current="page"' if h==here else ' aria-current="true"' if n==active else "") + f'>{n}</a>' for n,h in NAV)
@@ -243,7 +246,7 @@ def build():
         body = hero(p["short"], p["name"], p["one"], buy_button(p))
         body += f'<section><div class="wrap"><div class="split"><div>{product_figure(p)}</div><div><p>{p["intro"]}</p><h2 class="h3">Details</h2><dl class="facts">{facts}</dl></div></div>'
         body += f'<div class="note"><strong>Safety information.</strong> {p["safety"]}</div><p class="small">Declaration of conformity and test documentation: <a href="/doc/">galene.ie/doc</a>. Manufacturer and EU responsible person details: <a href="/company/">company information</a>.</p></div></section>'
-        page(f"products/{p['slug']}/index.html", f"{p['name']} — Galene", body, p["one"], "Products", ld=product_ld(p), og_img=(f"/assets/img/products/{p['image']}-og.jpg" if p.get("image") else ""))
+        page(f"products/{p['slug']}/index.html", f"{p['name']} — Galene", body, p["one"], "Products", ld=product_ld(p), og_img=(f"/assets/img/products/{p['image']}-og.jpg" if p.get("image") else "icon"))
     # employers
     def mail(subject, lines):
         return "mailto:" + COMPANY["email"] + "?subject=" + urllib.parse.quote(subject) + "&body=" + urllib.parse.quote("\n".join(lines) + "\n")
@@ -265,7 +268,14 @@ def build():
      ("visual-timer","Making the time that is left visible at a glance","Analogue countdown with a silent mode. Planned for early 2027")]
     names = {p["slug"]: p["name"] for p in PRODUCTS}
     rrows = "".join(f"<tr role=row><th scope=row role=rowheader><a href='/products/{sl}/'>{names[sl]}</a></th><td role=cell data-label='What it is for'>{w}</td><td role=cell data-label='Key facts'>{k}</td></tr>" for sl,w,k in RANGE)
+    def range_fig(p):
+        b = f'/assets/img/products/{p["image"]}-card'
+        return (f'<figure class="rfig"><a href="/products/{p["slug"]}/" aria-hidden="true" tabindex="-1"><picture><source type="image/webp" srcset="{b}-half.webp 480w, {b}.webp 960w" sizes="(max-width:860px) 90vw, 330px">'
+                f'<img class="ph-img" src="{b}.jpg" alt="{html.escape(p["name"])}" loading="lazy" decoding="async" width="960" height="720"></picture></a>'
+                f'<figcaption class="small"><a href="/products/{p["slug"]}/">{p["name"]}</a>. {html.escape(p.get("caption",""))}</figcaption></figure>')
+    photos = "".join(range_fig(p) for p in PRODUCTS if p.get("image"))
     body += f"""<section><div class="wrap"><h2>The range</h2><p class="lead">Five tools, one job each. Full specifications and safety information are on each product page.</p>
+<div class="grid" style="margin-bottom:36px">{photos}</div><p class="small" style="margin-bottom:28px">Photographs of the focus glasses and the weighted lap blanket will be added when production units are photographed.</p>
 <table role="table" aria-label="The Galene range"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Tool</th><th role="columnheader" scope="col">What it is for</th><th role="columnheader" scope="col">Key facts</th></tr></thead><tbody role="rowgroup">{rrows}</tbody></table></div></section>"""
     body += """<section class="alt"><div class="wrap"><h2>How it works</h2><ol class="steps">
 <li><strong>Sample kit.</strong> Tell us who you are and we send one set of the range to a named HR, occupational health or facilities contact to assess. Kits ship from March 2027, when our Irish stock arrives; you can reserve one now.</li>
