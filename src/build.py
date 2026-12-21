@@ -111,7 +111,7 @@ section{padding:64px 0}section.alt{background:var(--white)}
 .card h2,.card h3{margin:0 0 .25em}.card .sub{color:var(--stone);font-size:.9rem;margin-bottom:.8em}.card p{flex:1}
 .card a.more{text-decoration:none;font-size:.95rem;display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px}.card a.more:hover{text-decoration:underline}
 .ph{background:var(--seafoam);aspect-ratio:4/3;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--deep);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}.ph-sq{aspect-ratio:1}
-.ph-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:3px;border:1px solid var(--line);display:block;margin-bottom:18px}.rfig{margin:0}.rfig .ph-img{margin-bottom:10px}.rfig a{font-weight:500}.pfig{margin:0}.pfig img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:3px;border:1px solid var(--line);display:block}.pfig figcaption{margin-top:8px}
+.ph-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:3px;border:1px solid var(--line);display:block;margin-bottom:18px}.rfig{margin:0}.rfig .ph-img{margin-bottom:10px}.rfig a{font-weight:500}.pfig{margin:0}.pfig img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:3px;border:1px solid var(--line);display:block}.pfig figcaption{margin-top:8px}.agal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start;margin:20px 0 10px}.afig{margin:0}.afig img,.afig video{width:100%;height:auto;display:block;border-radius:3px;border:1px solid var(--line);background:#fff}@media(max-width:860px){.agal{grid-template-columns:repeat(2,1fr)}}
 dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 22px;margin:0}dl.facts dt{color:var(--stone);font-weight:400}dl.facts dd{margin:0;overflow-wrap:anywhere}
 .note{background:var(--white);border-left:3px solid var(--sand);padding:16px 20px;margin:24px 0}
 table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}thead th{color:var(--stone);font-weight:400}tbody th{font-weight:500}tbody th a{display:inline-block;padding:4px 0}
@@ -307,8 +307,19 @@ def build():
     air_fields = ["Name:", "Employer:", "Your role:", "Type of room (open office, meeting room, canteen seating, other):", "Approximate floor area or number of desks:", "Town or county:"]
     m_air = mail("Room air cleaner - register interest", ["Please tell me when the room air cleaner is available.", ""] + air_fields)
     m_demo = mail("Room air cleaner - demonstration request", ["I would like a demonstration at our workplace when units are available.", ""] + air_fields)
-    body = hero("Not yet available","A room air cleaner for shared workspaces","We are assessing a free-standing air cleaner for offices, meeting rooms and break areas. It is not on sale yet. If it would be useful where you work, tell us and we will contact you when it can be demonstrated.",
+    body = hero("Enquiries welcome · not yet on sale","A room air cleaner for shared workspaces","We are assessing a free-standing air cleaner for offices, meeting rooms and break areas. It is not on sale yet. If it would be useful where you work, tell us and we will contact you when it can be demonstrated.",
         f'<p class="cta"><a class="btn btn-sea" href="{m_air}">Register interest</a><a class="btn btn-ghost" href="{m_demo}">Request a demonstration</a></p>')
+    # 21 Dec 2026: manufacturer's photos + video of the unit being assessed (version without UV lamp), use permitted in writing (letter of 11 Dec 2026, cl. 3). No maker name, no figures.
+    def air_fig(name, alt, w, h):
+        b = f"/assets/img/air-cleaner/{name}"
+        return f'<figure class="afig"><picture><source type="image/webp" srcset="{b}-half.webp {w//2}w, {b}.webp {w}w" sizes="(max-width:860px) 90vw, 300px"><img src="{b}.jpg" alt="{alt}" loading="lazy" decoding="async" width="{w}" height="{h}"></picture></figure>'
+    body += ('<section><div class="wrap"><h2>The unit we are assessing</h2><p>A free-standing cabinet on castors, about 1.25 m tall, shown in the version without a UV lamp. These are the manufacturer\'s photographs and video. It is not on sale, and the details may change before we offer it.</p>'
+        '<div class="agal">'
+        + air_fig("intake-side", "Room air cleaner cabinet: white perforated intake panel and silver side, on castors", 879, 1200)
+        + air_fig("fan-face", "Room air cleaner cabinet: silver front with the fan outlet behind a wire guard and the speed switch above", 857, 1200)
+        + '<figure class="afig"><video controls muted playsinline preload="none" poster="/assets/img/air-cleaner/walk-around-poster.jpg" width="540" height="960"><source src="/assets/img/air-cleaner/walk-around.mp4" type="video/mp4">A short video walking round the cabinet.</video></figure>'
+        + air_fig("switch", "Close-up of the rotary switch: off, low, medium and high", 900, 676)
+        + '</div><p class="small">Manufacturer\'s photographs and video, used with permission. Not yet tested by Galene; no performance figures are given until we hold a test report for the model we supply.</p></div></section>')
     body += """<section class="alt"><div class="wrap"><h2>What we are looking for in the unit</h2><div class="pts">
 <div><h3>Filters only</h3><p>A particle filter and an activated carbon filter for odours. No ioniser, no UV lamp, no ozone and no added scent.</p></div>
 <div><h3>Quiet enough for a working room</h3><p>We will publish the measured noise level at each fan speed, from a test report, before we offer the unit.</p></div>
