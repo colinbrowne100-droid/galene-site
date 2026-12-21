@@ -140,9 +140,9 @@
   },
   "/employers/room-air-cleaner/": {
    "must": [
-    "It is not on sale yet",
-    "Registering interest is not an order",
-    "Register interest"
+    "Enquiries welcome",
+    "An enquiry is not an order",
+    "Make an enquiry"
    ],
    "must_not": [
     "€",

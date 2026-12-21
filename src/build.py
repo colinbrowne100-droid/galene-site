@@ -282,7 +282,7 @@ def build():
 <li><strong>Pilot.</strong> 10 to 25 units, any mix, for one site, team or employee network, at a fixed price on one invoice. After six weeks we send a short anonymous survey and share the results with you.</li>
 <li><strong>Ongoing supply.</strong> Employees or managers request what they need and you receive one monthly invoice. Volume prices apply from 10 units.</li>
 </ol><p class="lead" style="margin-top:36px"><strong>Prices.</strong> Pilot and volume prices are quoted on request, excluding VAT, on one invoice.</p></div></section>"""
-    body += """<section><div class="wrap"><h2>Being assessed: a room air cleaner</h2><p class="lead">We are looking at a free-standing air cleaner for offices, meeting rooms and break areas. It is not on sale yet. <a href="/employers/room-air-cleaner/">Register interest or request a demonstration</a>.</p></div></section>"""
+    body += """<section><div class="wrap"><h2>Room air cleaner</h2><p class="lead">A free-standing air cleaner for offices, meeting rooms and break areas, quoted on enquiry. <a href="/employers/room-air-cleaner/">Make an enquiry or request a demonstration</a>.</p></div></section>"""
     body += """<section><div class="wrap"><div class="note"><strong>What we do not claim.</strong> These are everyday desk tools. They are not medical devices, and we make no claim that they treat or improve any condition. The ear inserts are certified hearing protection and the stated attenuation is the certified figure. Where a product has limits, for example that the glasses are not for driving, we say so on the product page and on the pack.</div></div></section>"""
     FAQ = [
      ("What does Galene supply to employers?", "Five desk tools, one job each: noise-reducing ear inserts, tinted focus glasses, a screen light bar, a weighted lap blanket and a visual timer. They deal with open-plan noise, glare, restlessness and losing track of time, and are supplied with the compliance paperwork an employer needs to approve them."),
@@ -303,38 +303,38 @@ def build():
 <p class="cta"><a class="btn btn-sea" href="{m_kit}">Request a sample kit</a><a class="btn btn-ghost" href="{m_pilot}">Ask about a pilot</a></p>
 <p class="small">Or write to <a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a>. We use your details only to reply to your request. See our <a href="/privacy/">privacy notice</a>.</p></div></section>"""
     page("employers/index.html","For employers — Galene", body, "Workplace adjustment tools for employers: noise, glare, restlessness and time. Sample kits, pilots and one invoice from an Irish supplier.", "Employers", ld=ld_tag(faq_ld))
-    # room air cleaner: register interest only (not on sale; no price, no order route)
+    # room air cleaner: enquiry-led (21 Dec 2026, Colin: no "not on sale" wording; no price, no order route; tested before delivery)
     air_fields = ["Name:", "Employer:", "Your role:", "Type of room (open office, meeting room, canteen seating, other):", "Approximate floor area or number of desks:", "Town or county:"]
-    m_air = mail("Room air cleaner - register interest", ["Please tell me when the room air cleaner is available.", ""] + air_fields)
-    m_demo = mail("Room air cleaner - demonstration request", ["I would like a demonstration at our workplace when units are available.", ""] + air_fields)
-    body = hero("Enquiries welcome · not yet on sale","A room air cleaner for shared workspaces","We are assessing a free-standing air cleaner for offices, meeting rooms and break areas. It is not on sale yet. If it would be useful where you work, tell us and we will contact you when it can be demonstrated.",
-        f'<p class="cta"><a class="btn btn-sea" href="{m_air}">Register interest</a><a class="btn btn-ghost" href="{m_demo}">Request a demonstration</a></p>')
+    m_air = mail("Room air cleaner - enquiry", ["We are interested in the room air cleaner. Please contact us.", ""] + air_fields)
+    m_demo = mail("Room air cleaner - demonstration request", ["I would like a demonstration at our workplace.", ""] + air_fields)
+    body = hero("Enquiries welcome","A room air cleaner for shared workspaces","A free-standing air cleaner for offices, meeting rooms and break areas. Tell us about the room and we will come back to you with the specification, test documents and a quotation.",
+        f'<p class="cta"><a class="btn btn-sea" href="{m_air}">Make an enquiry</a><a class="btn btn-ghost" href="{m_demo}">Request a demonstration</a></p>')
     # 21 Dec 2026: manufacturer's photos + video of the unit being assessed (version without UV lamp), use permitted in writing (letter of 11 Dec 2026, cl. 3). No maker name, no figures.
     def air_fig(name, alt, w, h):
         b = f"/assets/img/air-cleaner/{name}"
         return f'<figure class="afig"><picture><source type="image/webp" srcset="{b}-half.webp {w//2}w, {b}.webp {w}w" sizes="(max-width:860px) 90vw, 300px"><img src="{b}.jpg" alt="{alt}" loading="lazy" decoding="async" width="{w}" height="{h}"></picture></figure>'
-    body += ('<section><div class="wrap"><h2>The unit we are assessing</h2><p>A free-standing cabinet on castors, about 1.25 m tall, shown in the version without a UV lamp. These are the manufacturer\'s photographs and video. It is not on sale, and the details may change before we offer it.</p>'
+    body += ('<section><div class="wrap"><h2>The unit</h2><p>A free-standing cabinet on castors, about 1.25 m tall, shown in the version without a UV lamp. These are the manufacturer\'s photographs and video; details may change.</p>'
         '<div class="agal">'
         + air_fig("intake-side", "Room air cleaner cabinet: white perforated intake panel and silver side, on castors", 879, 1200)
         + air_fig("fan-face", "Room air cleaner cabinet: silver front with the fan outlet behind a wire guard and the speed switch above", 857, 1200)
         + '<figure class="afig"><video controls muted playsinline preload="none" poster="/assets/img/air-cleaner/walk-around-poster.jpg" width="540" height="960"><source src="/assets/img/air-cleaner/walk-around.mp4" type="video/mp4">A short video walking round the cabinet.</video></figure>'
         + air_fig("switch", "Close-up of the rotary switch: off, low, medium and high", 900, 676)
-        + '</div><p class="small">Manufacturer\'s photographs and video, used with permission. Not yet tested by Galene; no performance figures are given until we hold a test report for the model we supply.</p></div></section>')
-    body += """<section class="alt"><div class="wrap"><h2>What we are looking for in the unit</h2><div class="pts">
+        + '</div><p class="small">Manufacturer\'s photographs and video, used with permission. Performance figures are given with the test report for the model we supply.</p></div></section>')
+    body += """<section class="alt"><div class="wrap"><h2>What you get</h2><div class="pts">
 <div><h3>Filters only</h3><p>A particle filter and an activated carbon filter for odours. No ioniser, no UV lamp, no ozone and no added scent.</p></div>
-<div><h3>Quiet enough for a working room</h3><p>We will publish the measured noise level at each fan speed, from a test report, before we offer the unit.</p></div>
-<div><h3>Tested before it is offered</h3><p>We will not sell or lend a unit until we hold electrical safety and electromagnetic compatibility test reports for the exact model, and its declaration of conformity.</p></div>
+<div><h3>Measured noise</h3><p>The noise level at each fan speed, from a test report, comes with the quotation, so you can judge it for your room.</p></div>
+<div><h3>Tested before delivery</h3><p>Every unit we deliver is covered by electrical safety and electromagnetic compatibility test reports for the exact model, and its EU declaration of conformity.</p></div>
 <div><h3>Plain and free-standing</h3><p>It plugs into a standard socket, needs no installation and can be moved between rooms.</p></div>
 </div></div></section>"""
-    body += f"""<section><div class="wrap"><h2>What happens when you register</h2><ol class="steps">
+    body += f"""<section><div class="wrap"><h2>What happens when you enquire</h2><ol class="steps">
 <li><strong>You tell us about the room.</strong> The type of room, its rough size and where you are. That is all we need.</li>
-<li><strong>We keep you informed.</strong> We write to you when a tested unit is available to demonstrate, with its specification and test documents.</li>
-<li><strong>You decide then.</strong> Registering interest is not an order and there is nothing to pay. Prices will be given only when the unit is available for sale.</li>
+<li><strong>We come back to you.</strong> With the specification, the test documents, a delivery date and a quotation, or a demonstration if you would like to see it first.</li>
+<li><strong>You decide then.</strong> An enquiry is not an order and there is nothing to pay.</li>
 </ol><div class="note" style="margin-top:36px"><strong>What we do not claim.</strong> This is not a medical device and we make no health claim for it. We publish no performance figures until we hold a test report for the model we supply.</div></div></section>
-<section class="band"><div class="wrap"><h2>Tell us if this would help</h2><p>Interest from employers decides whether and when we bring this unit to Ireland.</p>
-<p class="cta"><a class="btn btn-sea" href="{m_air}">Register interest</a><a class="btn btn-ghost" href="{m_demo}">Request a demonstration</a></p>
+<section class="band"><div class="wrap"><h2>Tell us if this would help</h2><p>Tell us the type and size of the room and where you are. We reply within two working days.</p>
+<p class="cta"><a class="btn btn-sea" href="{m_air}">Make an enquiry</a><a class="btn btn-ghost" href="{m_demo}">Request a demonstration</a></p>
 <p class="small">Or write to <a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a>. We use your details only to reply to your request. See our <a href="/privacy/">privacy notice</a>.</p></div></section>"""
-    page("employers/room-air-cleaner/index.html","Room air cleaner for workplaces: register interest — Galene", body, "A free-standing room air cleaner for offices and meeting rooms. Not yet on sale: register interest or request a demonstration.", "Employers")
+    page("employers/room-air-cleaner/index.html","Room air cleaner for workplaces — Galene", body, "A free-standing room air cleaner for offices and meeting rooms. Make an enquiry or request a demonstration.", "Employers")
     # doc
     rows = "".join(f"<tr role=row><th scope=row role=rowheader>{d['product']}</th><td role=cell data-label='EU legislation'>{d['reg']}</td><td role=cell data-label='Standards and certificates'>{d['std']}</td><td role=cell data-label='Notified body'>{d['nb']}</td><td role=cell data-label='Declaration'>{d['status']}</td></tr>" for d in DOCS)
     body = hero("galene.ie/doc","Declarations of conformity","This is the address printed on Galene packaging. Each product's EU declaration of conformity, the regulations it is declared against and the standards applied are listed here, with a PDF of the signed declaration once the product is on sale.")
@@ -382,7 +382,7 @@ def build():
         L.append(f"  - Safety: {p['safety']}")
     L += ["", "## For employers", "", f"- [For employers]({BASE}/employers/): sample kits, pilots of 10 to 25 units, ongoing supply on one monthly invoice, and the compliance paperwork for each product."]
     L += [f"- {q} {a}" for q,a in FAQ]
-    L.append(f"- [Room air cleaner]({BASE}/employers/room-air-cleaner/): being assessed, not on sale and no price published. Employers can register interest or request a demonstration. Filters only (particle and activated carbon); no ioniser, UV lamp, ozone or scent.")
+    L.append(f"- [Room air cleaner]({BASE}/employers/room-air-cleaner/): free-standing unit for offices and meeting rooms, quoted on enquiry. Employers can make an enquiry or request a demonstration. Filters only (particle and activated carbon); no ioniser, UV lamp, ozone or scent.")
     L += ["", "## Compliance and company", "",
       f"- [Declarations of conformity]({BASE}/doc/): EU legislation, standards, certificates and notified bodies for each product.",
       f"- [Company information]({BASE}/company/): {c['legal']}, trading as Galene. CRO {c['cro']}, VAT {c['vat']}, EORI {c['eori']}. Registered office: {c['addr']}. Director: {c['director']}. EU responsible person for every Galene product.",
