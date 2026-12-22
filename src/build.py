@@ -29,9 +29,13 @@ PRODUCTS = [
   one="A light yellow or tan tint in an ordinary adult frame, to soften screen glare and bright overhead lighting.",
   intro="Fluorescent light and a bright screen in a dim room wear people down over a day. These are not safety glasses and not a treatment: they are lightly tinted lenses (filter category 0) in a frame a colleague would not look twice at.",
   facts=[("Frames","28013 (black, grey) and G0601 (black)"),("Lenses","CR-39 resin with anti-reflective coating. H7MX light yellow (Tv 93 %) or H4M2 tan (Tv 90 %), filter category 0"),
-   ("Standard","EN ISO 12312-1:2022 (test report pending, December 2026)"),("In the box","Glasses, cleaning cloth, sliding box"),
+   ("Standard","EN ISO 12312-1:2022 (test reports received December 2026)"),("In the box","Glasses, drawstring pouch, cleaning cloth, information card, sliding box"),
    ("Marking","Not suitable for driving"),],
   image="focus-glasses", caption="G0601 frame with H7MX light yellow lens, GALENE printed on the arm. Manufacturer's production photo.",  # Alex (Finewell) white-background production photos, zip rcvd 21 Dec 2026; use permitted in writing 5 Dec 2026 ('Okay, no problem')
+  gallery=[("in-the-box","What is in the box: sliding box, drawstring pouch, cleaning cloth and information card"),
+   ("28013-black-tan","Frame 28013 in black with H4M2 tan lenses"),("28013-black-yellow","Frame 28013 in black with H7MX light yellow lenses"),
+   ("28013-grey-tan","Frame 28013 in grey with H4M2 tan lenses"),("28013-grey-yellow","Frame 28013 in grey with H7MX light yellow lenses"),
+   ("g0601-tan","Frame G0601 in black with H4M2 tan lenses"),("arm-print","Inside of the arm, printed GALENE"),],  # Colin Pics.zip from Alex (Finewell) 21 Dec 2026, production units; use permitted 5 Dec 2026
   safety="The tint is visible: the lens is yellow or tan, not clear. Filter category 0. Not suitable for driving. These are not safety eyewear and give no impact protection.",
   price=None),
  dict(slug="weighted-lap-blanket", name="Weighted lap blanket", short="70 × 100 cm, 3 kg, and lap pad 48 × 56 cm, 2.3 kg",
@@ -246,6 +250,11 @@ def build():
         facts = "".join(f"<dt>{k}</dt><dd>{html.escape(v)}</dd>" for k,v in p["facts"])
         body = hero(p["short"], p["name"], p["one"], buy_button(p))
         body += f'<section><div class="wrap"><div class="split"><div>{product_figure(p)}</div><div><p>{p["intro"]}</p><h2 class="h3">Details</h2><dl class="facts">{facts}</dl></div></div>'
+        if p.get("gallery"):
+            def gfig(n, alt, slug=p["slug"]):
+                b = f"/assets/img/products/{slug}/{n}"
+                return f'<figure class="afig"><picture><source type="image/webp" srcset="{b}-half.webp 450w, {b}.webp 900w" sizes="(max-width:860px) 45vw, 240px"><img src="{b}.jpg" alt="{html.escape(alt)}" loading="lazy" decoding="async" width="900" height="900"></picture><figcaption class="small">{html.escape(alt)}</figcaption></figure>'
+            body += '<h2 class="h3">The range</h2><div class="agal">' + "".join(gfig(n, a) for n, a in p["gallery"]) + "</div><p class=\"small\">Manufacturer's photographs of production units, used with permission.</p>"
         body += f'<div class="note"><strong>Safety information.</strong> {p["safety"]}</div><p class="small">Declaration of conformity and test documentation: <a href="/doc/">galene.ie/doc</a>. Manufacturer and EU responsible person details: <a href="/company/">company information</a>.</p></div></section>'
         page(f"products/{p['slug']}/index.html", f"{p['name']} — Galene", body, p["one"], "Products", ld=product_ld(p), og_img=(f"/assets/img/products/{p['image']}-og.jpg" if p.get("image") else "icon"))
     # employers
