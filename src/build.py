@@ -42,7 +42,7 @@ PRODUCTS = [
   one="Steady, quiet weight for the desk or the sofa. Cotton outer, glass beads, removable cover. It reads as a knee throw, not a therapy aid.",
   intro="A weighted lap blanket is a simple thing: a quilted cotton blanket filled with fine glass beads, heavy enough to notice and light enough to move. Some people find it settles restlessness during long desk work. Adults only; no claims beyond that.",
   facts=[("Sizes","Blanket 70 × 100 cm, 3 kg · Lap pad 48 × 56 cm, 2.3 kg"),("Outer","Cotton, 5 × 5 cm square quilting, 7 layers, glass-bead fill (0.8–1 mm)"),
-   ("Covers","Removable cotton covers in three colours (navy and two more, to be announced)"),("Textile safety","OEKO-TEX STANDARD 100, certificate 2021OK2653 (manufacturer)"),
+   ("Covers","Removable covers in three colours: navy, light grey and sage. One side dotted plush (100% polyester), the other side cotton (100% cotton)"),("Textile safety","OEKO-TEX STANDARD 100, certificate 2021OK2653 (manufacturer)"),
    ("Care","Cover: washable. Blanket: see care label"),],
   safety="For adults. Not for children, infants or anyone who cannot remove the blanket themselves. Not flame retardant: keep away from open flames and heaters.",
   # image withdrawn 4 Dec: Jiuhui listing photos show ~15-20 cm squares in shiny fabric, not our 5 x 5 cm cotton - misleading
