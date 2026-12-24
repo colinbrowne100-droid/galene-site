@@ -45,7 +45,10 @@ PRODUCTS = [
    ("Covers","Removable covers in three colours: navy, light grey and sage. One side dotted plush (100% polyester), the other side cotton (100% cotton)"),("Textile safety","OEKO-TEX STANDARD 100, certificate 2021OK2653 (manufacturer)"),
    ("Care","Cover: washable. Blanket: see care label"),],
   safety="For adults. Not for children, infants or anyone who cannot remove the blanket themselves. Not flame retardant: keep away from open flames and heaters.",
-  # image withdrawn 4 Dec: Jiuhui listing photos show ~15-20 cm squares in shiny fabric, not our 5 x 5 cm cotton - misleading
+  # 24 Dec 2026: Gina (Hangzhou Jiuhui) production photos of OUR units, 23 Dec 2026; use on galene.ie and Amazon confirmed in writing 24 Dec 2026 09:43 ("Yes, you can use it"). Replaces the image withdrawn 4 Dec (listing photos of another quilt).
+  image="weighted-lap-blanket", caption="Production units photographed at the factory in December 2026: the 70 × 100 cm blanket beside its light grey cover.",
+  gallery=[("navy-cover","Blanket with the navy cover"),("sage-cover","Blanket with the sage cover"),
+           ("cover-two-sides","Cover folded back: dotted plush on one side, cotton on the other"),("lap-pad","Lap pad 48 × 56 cm beside its light grey cover")],
   price=None),
  dict(slug="screen-light-bar", name="Screen light bar", short="FDGL01",
   one="Even light on the desk in front of your monitor, with no glare on the screen and a soft glow behind it. USB powered, 3000–6000 K, no visible flicker.",
@@ -285,7 +288,7 @@ def build():
                 f'<figcaption class="small"><a href="/products/{p["slug"]}/">{p["name"]}</a>. {html.escape(p.get("caption",""))}</figcaption></figure>')
     photos = "".join(range_fig(p) for p in PRODUCTS if p.get("image"))
     body += f"""<section><div class="wrap"><h2>The range</h2><p class="lead">Five tools, one job each. Full specifications and safety information are on each product page.</p>
-<div class="grid" style="margin-bottom:36px">{photos}</div><p class="small" style="margin-bottom:28px">Photographs of the weighted lap blanket will be added when production units are photographed.</p>
+<div class="grid" style="margin-bottom:36px">{photos}</div>
 <table role="table" aria-label="The Galene range"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Tool</th><th role="columnheader" scope="col">What it is for</th><th role="columnheader" scope="col">Key facts</th></tr></thead><tbody role="rowgroup">{rrows}</tbody></table></div></section>"""
     body += """<section class="alt"><div class="wrap"><h2>How it works</h2><ol class="steps">
 <li><strong>Sample kit.</strong> Tell us who you are and we send one set of the range to a named HR, occupational health or facilities contact to assess. Kits ship from March 2027, when our Irish stock arrives; you can reserve one now.</li>
