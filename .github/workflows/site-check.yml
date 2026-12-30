@@ -14,8 +14,8 @@ jobs:
       - name: Run check
         id: run
         run: |
+          set -o pipefail   # without this the pipe to tee hides a failed check
           python3 tools/site_check.py | tee report.txt
-          echo "status=$?" >> "$GITHUB_OUTPUT"
         continue-on-error: true
       - name: Open or update issue on failure
         if: steps.run.outcome == 'failure'
