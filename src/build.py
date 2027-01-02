@@ -76,7 +76,7 @@ DOCS = [
  dict(product="Noise-reducing ear inserts, model EN-Quietprop-S8", reg="Regulation (EU) 2016/425 (PPE), Category III",
   std="EN 352-2:2020", nb="EU type-examination: Aliénor Certification, NB 2754, certificate 2754/6256/159/06/25/0195 (valid to 1 June 2030). Production control: Certicore, NB 3232", status="Declaration will be published before the product goes on sale"),
  dict(product="Tinted focus glasses, models 28013 and G0601", reg="Regulation (EU) 2016/425 (PPE), Category I",
-  std="EN ISO 12312-1:2022 + A11:2024 (traffic-signal recognition not tested; marked not suitable for driving); REACH Annex XVII", nb="Test reports expected December 2026", status="Declaration will be published when the test reports are received"),
+  std="EN ISO 12312-1:2022 + A11:2024 (traffic-signal recognition not tested; marked not suitable for driving); REACH Annex XVII", nb="Not applicable (Category I). Test reports: Intertek SHAH02048823 and SHAH02049053, 14 December 2026", status="Declaration will be published before the product goes on sale. <a href='/assets/doc/galene-tinted-glasses-user-information.pdf'>User information (PDF, English, German, Spanish)</a>"),
  dict(product="Screen light bar, model FDGL01", reg="Directive 2014/30/EU (EMC); Directive 2011/65/EU (RoHS); Regulation (EU) 2019/2020 and 2019/2015 (ecodesign and energy labelling of light sources); Directive 2012/19/EU (WEEE)",
   std="EN 55015, EN 61547, EN IEC 63000; EPREL 2533014", nb="Not applicable (self-declaration)", status="Declaration will be published before the product goes on sale"),
  dict(product="Weighted lap blanket and covers", reg="Regulation (EU) 2023/988 (General Product Safety); Regulation (EU) 1007/2011 (textile fibre names)",
